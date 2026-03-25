@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Noto Serif", serif;
+  --font-body: "Manrope", sans-serif;
+  --font-label: "Manrope", sans-serif;
+
+  --color-primary: #eebab5;
+  --color-primary-container: #b38681;
+  --color-on-primary: #482725;
+  --color-background: #141313;
+  --color-surface: #141313;
+  --color-on-background: #e6e1e1;
+  --color-on-surface-variant: #d4c2c2;
+  --color-outline-variant: #504444;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-body antialiased;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(28, 27, 27, 0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-top: 1px solid rgba(80, 68, 68, 0.2);
+    border-left: 1px solid rgba(80, 68, 68, 0.2);
+  }
+
+  .silk-bg {
+    background: radial-gradient(circle at top left, rgba(238, 186, 181, 0.05) 0%, transparent 40%), 
+                radial-gradient(circle at bottom right, rgba(238, 186, 181, 0.08) 0%, transparent 50%), 
+                #0f0e0e;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .silk-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("https://www.transparenttextures.com/patterns/dark-leather.png");
+    opacity: 0.15;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+}
